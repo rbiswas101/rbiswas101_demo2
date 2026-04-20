@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rbiswas101-demo2
+  namespace: default
+spec:
+  selector:
+    app: rbiswas101-demo2
+  ports:
+    - protocol: TCP
+      port: 8090
+      targetPort: 8090
+  type: NodePort

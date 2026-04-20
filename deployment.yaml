@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rbiswas101-demo2
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rbiswas101-demo2
+  template:
+    metadata:
+      labels:
+        app: rbiswas101-demo2
+    spec:
+      containers:
+        - name: rbiswas101-demo2
+          image: rbiswas101/demo2:latest
+          ports:
+            - containerPort: 8090
+          imagePullPolicy: Never
