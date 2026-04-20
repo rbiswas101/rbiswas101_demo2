@@ -1,13 +1,23 @@
-from flask import Flask
+#!/usr/bin/python
 
-# Create an instance of the Flask class
+import time
+from flask import Flask
 app = Flask(__name__)
 
-# Use the route() decorator to tell Flask what URL should trigger the function
-@app.route("/")
-def hello_world():
-    return "<p>Hello, World to you!</p>"
+START = time.time()
 
-# Run the application on a specific port (e.g., 8000)
-if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=8082, debug=False)
+
+def elapsed():
+    running = time.time() - START
+    minutes, seconds = divmod(running, 60)
+    hours, minutes = divmod(minutes, 60)
+    return "%d:%02d:%02d" % (hours, minutes, seconds)
+
+
+@app.route('/')
+def root():
+    return "Hello World (Python) - demo4-argocd-2 ! (up %s)\n" % elapsed()
+
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=8090)
