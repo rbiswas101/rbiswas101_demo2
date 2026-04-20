@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: rbiswas101-demo2
-          image: rbiswas101/demo2:latest
+          image: rbs366/demo2:latest
           ports:
             - containerPort: 8090
           imagePullPolicy: Always
